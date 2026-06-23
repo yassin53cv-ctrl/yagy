@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="screen-orientation" content="landscape" />
   <title>Velaluna — Luxury Scented Candles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -288,19 +287,16 @@
     }
     .scroll-indicator { animation: scrollPulse 2s ease-in-out infinite; }
 
-    /* ── Landscape lock ── */
+    /* ── Landscape lock (disabled) ── */
+    /*
+      Previously rotated the whole document for portrait devices, which can
+      break checkout panel visibility/scrolling. Disabled to keep normal
+      responsive layout.
+    */
     @media screen and (orientation: portrait) {
-      html {
-        transform: rotate(90deg);
-        transform-origin: left top;
-        width: 100vh;
-        height: 100vw;
-        overflow-x: hidden;
-        position: absolute;
-        top: 100%;
-        left: 0;
-      }
+      html { transform: none !important; }
     }
+
 
     /* ── Mobile nav: always show cart icon, hide Contact text only ── */
     @media (max-width: 768px) {
@@ -541,13 +537,13 @@
             React.createElement('a', { key: l, href: '#', className: 'nav-link' }, l)
           )
         ),
-        React.createElement('div', { style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)' } },
+React.createElement('div', { className: 'nav-brand', style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)', top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' } },
           React.createElement('span', {
-            style: { fontFamily: 'Playfair Display, serif', fontSize: '18px', fontWeight: '400', letterSpacing: '0.15em', color: 'var(--cream)' }
+            style: { fontFamily: 'Playfair Display, serif', fontSize: '18px', fontWeight: '400', letterSpacing: '0.22em', color: 'var(--cream)', lineHeight: 1, whiteSpace: 'nowrap', textAlign: 'center', padding: '0 6px' }
           }, 'Velaluna')
         ),
         React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '24px' } },
-          React.createElement('a', { href: '#', className: 'nav-link nav-contact-link' }, 'Contact'),
+React.createElement('a', { href: '#', className: 'nav-link nav-contact-link' }, 'اتصل بنا'),
           React.createElement('button', {
             onClick: onCartOpen,
             className: 'nav-cart-btn',
@@ -999,17 +995,22 @@
             background: 'rgba(10,8,6,0.65)',
           }
         }),
-        React.createElement('div', {
-          className: 'panel-enter',
-          style: {
-            position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 201,
-            width: 'min(520px, 100vw)',
-            background: '#161412',
-            borderLeft: '1px solid rgba(255,255,255,0.05)',
-            display: 'flex', flexDirection: 'column',
-            overflowY: 'auto',
-          }
-        },
+          React.createElement('div', {
+            className: 'panel-enter',
+            style: {
+              position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 201,
+              width: 'min(520px, 100vw)',
+              background: '#161412',
+              borderLeft: '1px solid rgba(255,255,255,0.05)',
+              display: 'flex', flexDirection: 'column',
+              // Portrait-safe: ensure the panel always matches viewport height
+              // and can scroll internally (without relying on any doc rotation).
+              height: '100vh',
+              overflowY: 'auto',
+              WebkitOverflowScrolling: 'touch',
+            }
+          },
+
           // Header
           React.createElement('div', {
             style: {
