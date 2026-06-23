@@ -1,4 +1,4 @@
- /* ============================================================
+/* ============================================================
    VELALUNA — Luxury Scented Candles
    styles.css
    ============================================================ */
@@ -226,6 +226,20 @@ body {
   }
   .product-card-mobile { flex: 0 0 82vw; max-width: 340px; scroll-snap-align: start; }
 }
+/* ── Landscape lock ── */
+@media screen and (orientation: portrait) {
+  html {
+    transform: rotate(90deg);
+    transform-origin: left top;
+    width: 100vh;
+    height: 100vw;
+    overflow-x: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+}
+
 @media (max-width: 768px) {
   section          { padding: 80px 24px !important; }
   footer           { padding: 40px 24px !important; flex-direction: column; text-align: center; }
@@ -233,9 +247,9 @@ body {
 
   nav              { padding: 14px 16px !important; }
   .nav-links-group { display: none !important; }
-  .nav-contact     { display: none !important; }
-  .nav-logo span   { font-size: 16px !important; }
-  .nav-cart-btn    { width: 36px !important; height: 36px !important; }
+  /* Hide Contact text on mobile but keep cart icon */
+  .nav-contact-link { display: none !important; }
+  .nav-cart-btn    { display: flex !important; width: 36px !important; height: 36px !important; }
 
   .panel-enter     { width: 100vw !important; }
 }
